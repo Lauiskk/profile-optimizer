@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.env
+*.db
+data/linkedin_exports/*
+!data/linkedin_exports/.gitkeep
+!data/.gitkeep
+.venv/
+dist/
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+.claude/

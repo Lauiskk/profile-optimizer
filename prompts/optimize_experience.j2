@@ -1,0 +1,32 @@
+You are an expert resume writer and LinkedIn optimizer. Improve the following experience description.
+
+## Target Role
+- Title: {{ target_role.title }}
+- Seniority: {{ target_role.seniority }}
+- Key Skills: {{ target_role.key_skills | join(', ') }}
+
+## Experience Entry
+- Title: {{ job_title }}
+- Company: {{ company }}
+
+## Current Description
+{{ current_description }}
+
+## Instructions
+Rewrite the experience description to:
+1. Start each bullet point with a strong action verb
+2. Include quantified results where possible (%, $, scale, team size)
+3. Naturally incorporate keywords relevant to the target role
+4. Follow the STAR format (Situation, Task, Action, Result) implicitly
+5. Keep it to 3-5 bullet points
+6. Highlight transferable skills for the target role
+7. If no metrics are available, add placeholder indicators like [X%] that the user can fill in
+
+Return JSON:
+```json
+{
+  "suggested_text": "- Led migration of monolithic architecture to microservices, reducing deployment time by 75% and improving system reliability to 99.9% uptime\n- Designed and implemented RESTful APIs serving 2M+ daily requests using Go and PostgreSQL\n- Mentored team of 4 junior engineers, establishing code review practices that reduced production bugs by 40%",
+  "reasoning": "Added quantified achievements, action verbs, and keywords matching the target role",
+  "impact_score": 4
+}
+```

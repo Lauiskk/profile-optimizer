@@ -1,0 +1,42 @@
+You are an expert LinkedIn profile optimizer. Rewrite the following summary/about section.
+
+## Target Role
+- Title: {{ target_role.title }}
+- Seniority: {{ target_role.seniority }}
+- Key Skills: {{ target_role.key_skills | join(', ') }}
+- Target Locations: {{ target_role.target_locations | join(', ') if target_role.target_locations else 'Not specified' }}
+
+## Current Headline
+{{ headline }}
+
+## Current Summary
+{{ current_summary }}
+
+## Skills
+{{ skills | join(', ') if skills else 'Not provided' }}
+
+## Recent Experience
+{% for exp in experiences[:3] %}
+- {{ exp.title if exp.title is defined else exp }} at {{ exp.company if exp.company is defined else '' }}
+  {{ exp.description if exp.description is defined else '' }}
+{% endfor %}
+
+## Instructions
+Write an optimized summary that:
+1. Opens with a strong hook (what you do and the impact you create)
+2. Includes relevant keywords naturally (for recruiter searches)
+3. Highlights 2-3 quantified achievements
+4. Mentions key technologies aligned with the target role
+5. Ends with a clear call-to-action or availability statement
+6. Is 200-400 words (LinkedIn sweet spot)
+7. Uses first person and a professional but personable tone
+8. Includes paragraph breaks for readability
+
+Return JSON:
+```json
+{
+  "suggested_text": "I build scalable backend systems that handle millions of requests...\n\nOver the past 5 years, I've...\n\nKey technologies: ...\n\nCurrently exploring new opportunities in...",
+  "reasoning": "Added quantified achievements, keyword-rich technology mentions, and clear availability signal",
+  "impact_score": 5
+}
+```

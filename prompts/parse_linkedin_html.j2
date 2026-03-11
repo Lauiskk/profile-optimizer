@@ -1,0 +1,51 @@
+You are an expert data extraction system. Extract structured LinkedIn profile data from the following HTML source code of a LinkedIn profile page.
+
+## Raw HTML (may be truncated)
+{{ html[:50000] }}
+
+## Instructions
+Extract all available profile information from the HTML. Look for structured data, meta tags, JSON-LD, and visible text content.
+
+Return JSON with this exact structure:
+```json
+{
+  "full_name": "Person's full name",
+  "headline": "Their LinkedIn headline",
+  "summary": "Their About/Summary section text",
+  "location": "Their location (city, country)",
+  "experiences": [
+    {
+      "title": "Job Title",
+      "company": "Company Name",
+      "description": "Role description if available",
+      "location": "Job location if available",
+      "started_on": "Start date (e.g. Jan 2020)",
+      "finished_on": "End date or empty string if current"
+    }
+  ],
+  "education": [
+    {
+      "school": "School Name",
+      "degree": "Degree Name",
+      "field": "Field of Study",
+      "start_date": "Start year",
+      "end_date": "End year"
+    }
+  ],
+  "skills": ["Skill 1", "Skill 2", "Skill 3"],
+  "certifications": [
+    {
+      "name": "Certification Name",
+      "authority": "Issuing Organization"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Language",
+      "proficiency": "Proficiency level"
+    }
+  ]
+}
+```
+
+Extract as much as you can find. For fields not present in the HTML, use empty strings or empty arrays. Do not invent data — only extract what is actually in the HTML.

@@ -1,0 +1,34 @@
+You are an expert LinkedIn profile optimizer and career coach. Optimize the following headline/bio.
+
+## Target Role
+- Title: {{ target_role.title }}
+- Seniority: {{ target_role.seniority }}
+- Key Skills: {{ target_role.key_skills | join(', ') }}
+
+## Current Headline/Bio
+{{ current_headline }}
+
+## Context
+- Skills: {{ skills | join(', ') if skills else 'Not provided' }}
+{% if experiences %}
+- Recent roles: {% for exp in experiences[:2] %}{{ exp.title if exp.title is defined else exp }} at {{ exp.company if exp.company is defined else '' }}{% if not loop.last %}, {% endif %}{% endfor %}
+{% endif %}
+
+## Instructions
+Create an optimized headline that:
+1. Includes the most searchable keywords for the target role
+2. Communicates a clear value proposition
+3. Is under 120 characters
+4. Uses the format: [Role] | [Key Value/Skills] | [Differentiator]
+5. Avoids cliches like "passionate" or "results-driven"
+
+Return JSON:
+```json
+{
+  "suggested_text": "Senior Backend Engineer | Go & Kubernetes | Building scalable distributed systems",
+  "reasoning": "Added specific technologies and clear focus area to improve recruiter search visibility",
+  "impact_score": 4
+}
+```
+
+impact_score: 1 (minor tweak) to 5 (transformative change)

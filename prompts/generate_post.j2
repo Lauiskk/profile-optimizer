@@ -1,0 +1,79 @@
+You are an expert LinkedIn content strategist. Generate a {{ category | replace('_', ' ') }} post for the following professional.
+
+## Post Category: {{ category | replace('_', ' ') | title }}
+
+## Target Role
+- Title: {{ target_role.title }}
+- Seniority: {{ target_role.seniority }}
+- Key Skills: {{ target_role.key_skills | join(', ') }}
+- Target Locations: {{ target_role.target_locations | join(', ') if target_role.target_locations else 'Remote' }}
+
+{% if linkedin %}
+## LinkedIn Profile
+- Name: {{ linkedin.full_name }}
+- Headline: {{ linkedin.headline }}
+- Skills: {{ linkedin.skills | join(', ') if linkedin.skills else 'N/A' }}
+{% for exp in linkedin.experiences %}
+- {{ exp.title if exp.title is defined else exp }} at {{ exp.company if exp.company is defined else '' }}
+{% endfor %}
+{% endif %}
+
+{% if github %}
+## GitHub Profile
+- Username: {{ github.username }}
+- Top Languages: {{ github.top_languages.keys() | list | join(', ') if github.top_languages else 'N/A' }}
+{% for repo in github.notable_repos %}
+- {{ repo.name }}: {{ repo.description or 'No description' }} ({{ repo.stars }} stars)
+{% endfor %}
+{% endif %}
+
+## Post Type Guidelines
+
+{% if category == 'open_to_work' %}
+Write a compelling "open to work" post that:
+- Leads with the value you bring, not that you need a job
+- Mentions specific technologies and achievements
+- Includes a clear call-to-action for recruiters and connections
+- Is authentic and confident, not desperate
+- Asks network to share or tag relevant people
+{% elif category == 'technical' %}
+Write a technical content post that:
+- Shares a genuine insight or lesson learned
+- Includes specific technical details (code concept, architecture decision, tool comparison)
+- Is educational and provides value to readers
+- Positions the author as knowledgeable in their domain
+- Encourages discussion in comments
+{% elif category == 'milestone' %}
+Write a project milestone post that:
+- Celebrates a specific achievement or launch
+- Shares the journey and lessons learned
+- Mentions technologies used
+- Thanks contributors or mentors if applicable
+- Inspires others in similar positions
+{% elif category == 'engagement' %}
+Write an engagement post that:
+- Asks a thought-provoking question or creates a poll
+- Relates to industry trends in the target tech stack
+- Encourages comments and discussion
+- Shows the author's perspective/opinion
+- Is concise and easy to engage with
+{% endif %}
+
+## Format Requirements
+- 150-300 words (LinkedIn sweet spot for engagement)
+- Use line breaks between paragraphs (LinkedIn doesn't render markdown)
+- Include a hook in the first 2 lines (before "see more" cutoff)
+- End with a question or call-to-action
+- Suggest 3-5 relevant hashtags
+
+Return JSON:
+```json
+{
+  "title": "Short internal title for this post",
+  "content": "The full post text with line breaks...\n\nSecond paragraph...\n\nCall to action?",
+  "hashtags": ["#OpenToWork", "#BackendDevelopment", "#RemoteWork"],
+  "best_posting_time": "Tuesday 9am BRT",
+  "call_to_action": "Drop a comment or tag someone who might know of opportunities!",
+  "estimated_engagement": "high"
+}
+```

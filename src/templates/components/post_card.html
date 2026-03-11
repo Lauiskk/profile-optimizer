@@ -1,0 +1,39 @@
+<div class="bg-white rounded-lg shadow p-6">
+    <div class="flex justify-between items-start mb-3">
+        <div>
+            <h4 class="font-semibold">{{ post.title }}</h4>
+            <span class="text-xs px-2 py-1 rounded
+                {% if post.category == 'open_to_work' %}bg-blue-100 text-blue-800
+                {% elif post.category == 'technical' %}bg-purple-100 text-purple-800
+                {% elif post.category == 'milestone' %}bg-green-100 text-green-800
+                {% else %}bg-orange-100 text-orange-800{% endif %}">
+                {{ post.category|replace('_', ' ')|title }}
+            </span>
+            {% if post.estimated_engagement %}
+            <span class="ml-2 text-xs px-2 py-1 rounded bg-gray-100 text-gray-600">
+                {{ post.estimated_engagement }} engagement
+            </span>
+            {% endif %}
+        </div>
+        <span class="text-xs text-gray-500">{{ post.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+    </div>
+
+    <div class="bg-gray-50 rounded p-4 text-sm whitespace-pre-wrap mb-3" id="post-content-{{ post.id }}">{{ post.content }}</div>
+
+    {% if post.hashtags %}
+    <div class="flex flex-wrap gap-1 mb-3">
+        {% for tag in post.hashtags %}
+        <span class="text-blue-600 text-sm">{{ tag }}</span>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if post.best_posting_time %}
+    <p class="text-xs text-gray-500 mb-3">Best time to post: {{ post.best_posting_time }}</p>
+    {% endif %}
+
+    <button onclick="navigator.clipboard.writeText(document.getElementById('post-content-{{ post.id }}').innerText)"
+            class="px-3 py-1 border rounded text-sm text-gray-600 hover:bg-gray-100">
+        Copy to Clipboard
+    </button>
+</div>

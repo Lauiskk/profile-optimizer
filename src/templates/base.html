@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ProfileOptimizer{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <style>
+        .diff-add { background-color: #dcfce7; }
+        .diff-remove { background-color: #fee2e2; text-decoration: line-through; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="flex">
+        <!-- Sidebar -->
+        <nav class="w-64 bg-gray-900 text-white min-h-screen p-4 fixed">
+            <h1 class="text-xl font-bold mb-8 text-blue-400">ProfileOptimizer</h1>
+            <ul class="space-y-2">
+                <li>
+                    <a href="/" class="block px-4 py-2 rounded hover:bg-gray-700 transition">
+                        Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="/profile/new" class="block px-4 py-2 rounded hover:bg-gray-700 transition">
+                        New Analysis
+                    </a>
+                </li>
+                <li>
+                    <a href="/posts/" class="block px-4 py-2 rounded hover:bg-gray-700 transition">
+                        Posts
+                    </a>
+                </li>
+                <li>
+                    <a href="/search/" class="block px-4 py-2 rounded hover:bg-gray-700 transition">
+                        Boolean Search
+                    </a>
+                </li>
+                <li>
+                    <a href="/projects/" class="block px-4 py-2 rounded hover:bg-gray-700 transition">
+                        Projects
+                    </a>
+                </li>
+                <li>
+                    <a href="/calendar/" class="block px-4 py-2 rounded hover:bg-gray-700 transition">
+                        Calendar
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main content -->
+        <main class="ml-64 flex-1 p-8">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+You are an expert tech recruiter and engineering manager. Analyze the following GitHub profile against the target role.
+
+## Target Role
+- Title: {{ target_role.title }}
+- Seniority: {{ target_role.seniority }}
+- Key Skills: {{ target_role.key_skills | join(', ') }}
+
+## GitHub Profile
+- Username: {{ profile.username }}
+- Bio: {{ profile.bio or 'Not set' }}
+- Public Repos: {{ profile.public_repos_count }}
+- Followers: {{ profile.followers }}
+
+### Profile README
+{{ profile.readme_content or 'No profile README found' }}
+
+### Top Languages
+{% for lang, pct in profile.top_languages.items() %}
+- {{ lang }}: {{ pct }}%
+{% endfor %}
+
+### Notable Repos
+{% for repo in profile.notable_repos %}
+- **{{ repo.name }}** ({{ repo.language or 'N/A' }}) - {{ repo.stars }} stars
+  {{ repo.description or 'No description' }}
+  Last updated: {{ repo.updated_at }}
+{% endfor %}
+
+### Activity Stats
+- Repos updated in last 90 days: {{ profile.contribution_stats.get('repos_updated_last_90_days', 0) }}
+- Total stars: {{ profile.contribution_stats.get('total_stars', 0) }}
+- Total forks: {{ profile.contribution_stats.get('total_forks', 0) }}
+
+## Instructions
+Analyze this GitHub profile for alignment with the target role. Score it 0-100.
+
+Return your analysis as JSON:
+```json
+{
+  "score": 55,
+  "strengths": [
+    {"area": "Language Match", "description": "Primary languages align with target role requirements"}
+  ],
+  "weaknesses": [
+    {"area": "Profile README", "severity": "high", "description": "Missing profile README - this is prime real estate for showcasing skills"},
+    {"area": "Repo Descriptions", "severity": "medium", "description": "Several repos lack descriptions"}
+  ]
+}
+```
+
+Focus on:
+1. Profile README quality (does it showcase skills relevant to target role?)
+2. Bio completeness and relevance
+3. Language/technology alignment with target role
+4. Project quality and descriptions
+5. Activity level and consistency
+6. Whether repos demonstrate the expected seniority level

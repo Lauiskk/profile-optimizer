@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Project Advisor - ProfileOptimizer{% endblock %}
+{% block content %}
+<div class="max-w-4xl">
+    <h2 class="text-2xl font-bold mb-6">Project Advisor</h2>
+
+    {% if analyses and not suggestions %}
+    <div class="bg-white rounded-lg shadow p-6 mb-8">
+        <h3 class="text-lg font-semibold mb-4">Get Project Suggestions</h3>
+        <form action="/projects/" method="get" class="flex gap-4 items-end">
+            <div class="flex-1">
+                <label class="block text-sm font-medium text-gray-700 mb-1">Analysis</label>
+                <select name="analysis_id" class="w-full border rounded-lg px-3 py-2">
+                    {% for a in analyses %}
+                    <option value="{{ a.id }}">Analysis #{{ a.id }} - {{ a.created_at.strftime('%Y-%m-%d') }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="px-6 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700">
+                Generate
+            </button>
+        </form>
+    </div>
+    {% endif %}
+
+    {% if target_role %}
+    <div class="bg-white rounded-lg shadow p-4 mb-6">
+        <p class="text-sm text-gray-600">Projects for: <strong>{{ target_role.title }}</strong></p>
+    </div>
+    {% endif %}
+
+    {% for project in suggestions %}
+    <div class="bg-white rounded-lg shadow p-6 mb-6">
+        <div class="flex justify-between items-start mb-3">
+            <div>
+                <h3 class="text-lg font-semibold">{{ project.name }}</h3>
+                <span class="text-xs px-2 py-1 rounded
+                    {% if project.type == 'new_project' %}bg-blue-100 text-blue-800
+                    {% elif project.type == 'open_source' %}bg-green-100 text-green-800
+                    {% else %}bg-yellow-100 text-yellow-800{% endif %}">
+                    {{ project.type|replace('_', ' ')|title }}
+                </span>
+            </div>
+            {% if project.time_estimate %}
+            <span class="text-sm text-gray-500">{{ project.time_estimate }}</span>
+            {% endif %}
+        </div>
+
+        <p class="text-gray-700 mb-4">{{ project.description }}</p>
+
+        {% if project.technologies %}
+        <div class="flex flex-wrap gap-2 mb-4">
+            {% for tech in project.technologies %}
+            <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-sm">{{ tech }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if project.milestones %}
+        <div class="bg-gray-50 rounded p-4">
+            <h4 class="text-sm font-semibold mb-2">Milestones</h4>
+            <ul class="space-y-1">
+                {% for milestone in project.milestones %}
+                <li class="flex items-center gap-2 text-sm text-gray-700">
+                    <input type="checkbox" class="rounded">
+                    {{ milestone }}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        {% if project.relevance %}
+        <p class="text-sm text-gray-500 mt-3">{{ project.relevance }}</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    {% if not suggestions and not analyses %}
+    <div class="text-center text-gray-500 py-8">
+        <p>Run an analysis first to get project suggestions.</p>
+        <a href="/profile/new" class="text-orange-600 hover:underline">New Analysis</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
