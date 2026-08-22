@@ -11,3 +11,10 @@ dist/
 .ruff_cache/
 .pytest_cache/
 .claude/
+
+# Merged into JobHunter — see README.md. These were never committed and are
+# safe to delete. archive/ duplicates this repo's own history; engine/ was a
+# copy of the JobHunter codebase. Both contain a .env with live keys.
+archive/
+engine/
+web/
